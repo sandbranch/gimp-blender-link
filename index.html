@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIMP Link for Blender: a live texture round trip between Blender and GIMP 3</title>
+<meta name="description" content="Edit a Blender texture in GIMP 3 and see it back on the model a moment later. A Blender add-on and a GIMP 3 plug-in, free software (GPL-3.0-or-later).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GIMP Link for Blender">
+<meta property="og:description" content="Edit in GIMP from Blender, paint on a layered image with the UV layout on top, Send to Blender, and Blender reloads the texture.">
+<meta property="og:url" content="https://sandbranch.github.io/gimp-blender-link/">
+<meta property="og:image" content="https://sandbranch.github.io/gimp-blender-link/img/send-to-blender-menu.png">
+<meta property="og:image:alt" content="GIMP's File menu open on a Blender texture, with Blender Link: Options, Send to Blender, Start Listening">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="kin" aria-label="Related sandbranch tools">
+  <span class="kin-label">sandbranch for 3D and game artists</span>
+  <a href="./" aria-current="page">GIMP Link for Blender</a>
+  <a href="https://sandbranch.github.io/gimp-uv-tools/">UV Tools</a>
+  <a href="https://sandbranch.github.io/gimp-tileset-export/">Tileset Export</a>
+</nav>
+
+<header class="masthead">
+  <p class="crumb">Blender add-on <span class="sock s-col"></span> GIMP 3 plug-in <span class="sock s-col"></span> GPL-3.0-or-later</p>
+  <h1>GIMP Link<br><span>for Blender</span></h1>
+  <p class="lede">Edit a Blender texture in GIMP 3 and see it back on the model a moment
+  later. In Blender, <b>Edit in GIMP</b>; in GIMP, paint on a layered image
+  with the UV layout on top; <b>File &gt; Blender Link &gt; Send to Blender</b>,
+  and Blender reloads the texture.</p>
+</header>
+
+<main>
+
+<!-- the loop: two nodes and two noodles -->
+<section class="loop" aria-label="The round trip">
+  <div class="node n-blender">
+    <h2 class="nh">Blender</h2>
+    <ul class="sockets">
+      <li class="out"><span class="sock s-col"></span>Edit in GIMP</li>
+      <li class="out"><span class="sock s-vec"></span>Update UVs</li>
+      <li class="out"><span class="sock s-flt"></span>Get from GIMP</li>
+      <li class="in"><span class="sock s-col"></span>texture, reloaded</li>
+    </ul>
+  </div>
+  <svg class="noodles" viewBox="0 0 160 170" aria-hidden="true">
+    <path class="w-col" d="M0 54 L 160 54"/>
+    <path class="w-vec" d="M0 84 C 80 84, 80 114, 160 114"/>
+  </svg>
+  <div class="node n-gimp">
+    <h2 class="nh">GIMP 3</h2>
+    <ul class="sockets">
+      <li class="in"><span class="sock s-col"></span>Texture</li>
+      <li class="in"><span class="sock none"></span>Paint</li>
+      <li class="in"><span class="sock s-vec"></span>UV Layout, UV Islands</li>
+      <li class="out"><span class="sock s-col"></span>Send to Blender</li>
+    </ul>
+  </div>
+  <div class="return" aria-hidden="true"></div>
+</section>
+
+<figure class="shot">
+  <a href="img/send-to-blender-menu.png"><img src="img/send-to-blender-menu.png" width="875" height="680"
+       alt="GIMP with a Blender texture open (1001.xcf, 16-bit, 4 layers) and the File menu showing Blender Link: Blender Link Options, Send to Blender, Start Listening"></a>
+  <figcaption><b>File &gt; Blender Link</b> in GIMP. Send has no dialog, so with a
+  shortcut it is one key.</figcaption>
+</figure>
+
+<p class="aside">GIMP is a better editor and Krita is a better generator, so it makes
+sense to have both tools available. GIMP Link sits next to
+<a href="https://github.com/heisenshark/blender-krita-link-plugin">Blender Krita Link</a>
+and <a href="https://github.com/Yuntokon/BlenderLayer">Blender Layer</a>: it has
+its own add-on, panel and port, and it works through the texture files
+on disk, so the same texture can go to Krita, GIMP and Blender in turn
+without any link holding it.</p>
+
+<section class="node wide n-tex" id="what">
+  <h2 class="nh">What you get</h2>
+  <div class="nb">
+    <ul class="plugs">
+      <li><span class="sock s-col"></span><span><b>Edit in GIMP</b> on the active image, from the Image Editor
+        (sidebar tab "GIMP Link", or Image &gt; Edit in GIMP) or the 3D Viewport in
+        Texture Paint mode.</span></li>
+      <li><span class="sock s-col"></span><span>In GIMP, a layered XCF next to your .blend:
+        <b>Texture</b> with its exact pixel values, an empty <b>Paint</b> layer,
+        <b>UV Layout</b> as a link layer (GIMP 3.2) that follows the SVG when the
+        UVs change, <b>UV Islands</b> (outlines only, hidden), one path per
+        island (<i>Island 0, Island 1, ...</i>) and a channel <b>UV Islands</b>.</span></li>
+      <li><span class="sock s-col"></span><span><b>Send to Blender</b> writes the texture (without the UV layers),
+        can spread the islands' colours a few pixels outward (seam bleed), saves
+        the XCF and tells Blender, which reloads the image at once.</span></li>
+      <li><span class="sock s-flt"></span><span>Next time, Edit in GIMP opens the same XCF with all your layers.
+        If the texture changed outside GIMP meanwhile (painted in Blender, edited
+        in Krita), it arrives as a new layer "Changed outside GIMP" on top, so
+        nothing is lost.</span></li>
+      <li><span class="sock s-flt"></span><span><b>Get from GIMP</b> in Blender asks GIMP to send, if you stay in Blender.</span></li>
+      <li><span class="sock s-vec"></span><span><b>Update UVs</b> writes the UV layout again; GIMP's UV layer follows
+        by itself and the island paths are replaced.</span></li>
+      <li><span class="sock s-flt"></span><span>Unsaved paint in Blender is not thrown away when the file changes on
+        disk: the panel says "Changed on disk" and offers Reload or Ignore. A Send
+        from GIMP reloads anyway, after keeping Blender's pixels in
+        <code>backups/</code>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="node wide n-conv" id="files">
+  <h2 class="nh">Which file GIMP edits, and colour</h2>
+  <div class="nb">
+    <p>An image that is a file on disk (PNG, OpenEXR, TIFF, Targa, BMP, WebP) is
+    edited <b>in place</b>: GIMP writes back into the same file, with the same
+    format and bit depth. That is what lets Krita, GIMP and Blender share it.
+    Anything else (generated or packed images, JPEG) gets an <b>exchange copy</b>.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Image in Blender</th><th>GIMP works in</th><th>Written back as</th></tr></thead>
+      <tbody>
+        <tr><td>sRGB colour, 8 or 16 bit</td><td>16-bit perceptual</td><td>the file's depth (exchange copy: 16-bit PNG)</td></tr>
+        <tr><td>Non-Color (normal, roughness...) in a PNG</td><td>16-bit <b>linear</b>, the numbers reinterpreted, not converted</td><td>the same numbers, the file's depth</td></tr>
+        <tr><td>float or Non-Color, exchange copy or EXR</td><td>32-bit float linear (half for a half EXR)</td><td>OpenEXR, exact</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>No colour profile conversions happen anywhere, and the view transform is
+    never baked into a file. The tests check the values: 8-bit and 16-bit PNG
+    and float EXR come back exact.</p>
+    <p class="small">The XCF, the UV files and the manifest live in
+    <code>&lt;blend name&gt;_gimplink/&lt;image&gt;-&lt;id&gt;/</code> next to the saved .blend
+    (for an unsaved .blend, under <code>~/.local/share/gimp-blender-link/exchange/</code>),
+    never under <code>/tmp</code>, which Blender's Flatpak keeps to itself.</p>
+  </div>
+</section>
+
+<section class="node wide n-in" id="get">
+  <h2 class="nh">Get it</h2>
+  <div class="nb">
+    <p class="status"><span class="sock s-flt"></span><span><b>Release status:</b> the first release, 0.1.0,
+    is prepared but not published yet. Until it is, build the files from the
+    repository as below.</span></p>
+
+    <h3>Requirements</h3>
+    <ul class="plain">
+      <li>Blender 4.2 or later (as an extension; also as a legacy add-on), tested
+        with Blender 5.2. Native, snap or Flatpak from Flathub, without any
+        Flatpak overrides.</li>
+      <li>GIMP 3 with its Python support, native (tested with GIMP 3.2.6 and
+        3.2.8). The <code>gimp</code> package of Debian and Ubuntu has it.</li>
+      <li>Tested on Linux. Windows and macOS paths are handled but were never run.</li>
+    </ul>
+
+    <h3>Build</h3>
+<pre><code>git clone https://github.com/sandbranch/gimp-blender-link
+cd gimp-blender-link
+tools/build.sh        # the files land in dist/</code></pre>
+    <p class="small">The extension is built by Blender itself (<code>blender --command extension build</code>),
+    so <code>tools/build.sh</code> needs a Blender: <code>BLENDER</code> if set, else the
+    Flatpak, else <code>blender</code> on the PATH.</p>
+
+    <h3>Blender</h3>
+    <ul class="plain">
+      <li><b>Extension</b> (4.2 and later): Edit &gt; Preferences &gt; Get Extensions,
+        the menu at the top right, <b>Install from Disk...</b>, choose
+        <code>gimp_link-&lt;version&gt;.zip</code>.</li>
+      <li><b>Legacy add-on</b>: Edit &gt; Preferences &gt; Add-ons, <b>Install from
+        Disk...</b>, choose <code>gimp_link-&lt;version&gt;-legacy-addon.zip</code> and
+        enable "GIMP Link".</li>
+    </ul>
+
+    <h3>GIMP</h3>
+    <p>Unpack <code>gimp-blender-link-&lt;version&gt;-gimp.zip</code> into GIMP's
+    plug-in folder, so that you have
+    <code>plug-ins/gimp-blender-link/gimp-blender-link.py</code>, and restart GIMP.</p>
+    <ul class="plain paths">
+      <li>Linux <code>~/.config/GIMP/3.2/plug-ins/</code> (the <code>.py</code> must be executable; the zip keeps that)</li>
+      <li>Windows <code>%APPDATA%\GIMP\3.2\plug-ins\</code></li>
+      <li>macOS <code>~/Library/Application Support/GIMP/3.2/plug-ins/</code></li>
+    </ul>
+  </div>
+</section>
+
+<section class="node wide n-shader" id="use">
+  <h2 class="nh">Use</h2>
+  <div class="nb split">
+    <ol class="steps">
+      <li>Start GIMP. The plug-in starts listening for Blender by itself (on
+        127.0.0.1 only).</li>
+      <li>In Blender, show the image in the Image Editor (or pick the paint slot
+        in Texture Paint) and click <b>Edit in GIMP</b>. If GIMP is not running
+        yet, start it: the request waits and GIMP opens the texture when it
+        starts.</li>
+      <li>Paint on the <b>Paint</b> layer, or add layers as you like. The UV layers
+        are only a guide; they are left out of the texture.</li>
+      <li><b>File &gt; Blender Link &gt; Send to Blender</b>. Blender shows the change
+        about half a second later (at once if Blender got GIMP's message).</li>
+    </ol>
+    <figure class="shot small-shot">
+      <a href="img/blender-link-options.png"><img src="img/blender-link-options.png" width="444" height="248" loading="lazy"
+           alt="The Blender Link Options dialog in GIMP: Seam bleed in pixels, and Save the XCF when sending"></a>
+      <figcaption><b>Blender Link Options...</b> sets the seam bleed for this image
+      and whether Send also saves the XCF. The add-on's preferences set the
+      default for new images (0, as it changes pixels outside the islands).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="node wide n-layout" id="together">
+  <h2 class="nh">With Blender Krita Link and Blender Layer</h2>
+  <div class="nb">
+    <p>They can all be installed at once:</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th></th><th>GIMP Link</th><th>Blender Krita Link</th><th>Blender Layer</th></tr></thead>
+      <tbody>
+        <tr><th>Sidebar tab</th><td>GIMP Link</td><td>Blender Krita Link</td><td>(Krita docker)</td></tr>
+        <tr><th>Port</th><td>GIMP listens on 29317, Blender on a free port</td><td>65431</td><td>65432</td></tr>
+        <tr><th>Pixels move through</th><td>files under <code>$HOME</code></td><td>shared memory</td><td>shared memory or socket</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>A way to use them together: generate or paint broadly in Krita, save the
+    image in Blender, <b>Edit in GIMP</b> for the careful work, Send to Blender.
+    Only let one program write a texture at a time: the last write wins.</p>
+  </div>
+</section>
+
+<section class="node wide n-out" id="limits">
+  <h2 class="nh">Limits</h2>
+  <div class="nb">
+    <ul class="plain">
+      <li>No layered file goes to Blender (Blender cannot read XCF); GIMP sends a flattened texture.</li>
+      <li>UDIM: every tile is its own XCF, and Edit in GIMP opens all of them (less tested than single images).</li>
+      <li>UV islands come from the original mesh, without modifiers. Island masks are rasterised in Python, slow on very dense meshes (they can be turned off).</li>
+      <li>Only 127.0.0.1: no editing across machines.</li>
+      <li>Not done yet: a "better Quick Edit" that paints the current 3D view in GIMP and projects it back.</li>
+    </ul>
+    <p class="small">The full list, settings and the Flatpak notes are in the
+    <a href="https://github.com/sandbranch/gimp-blender-link#readme">README</a>;
+    how it works in <a href="https://github.com/sandbranch/gimp-blender-link/blob/main/docs/design.md">docs/design.md</a>.</p>
+  </div>
+</section>
+
+<section class="lineage" id="lineage">
+  <h2>Lineage</h2>
+  <p>Written from scratch; no code was copied. Before building it, the
+  existing links between Blender and a 2D editor were read, source and issue
+  trackers both, and written up in
+  <a href="https://github.com/sandbranch/gimp-blender-link/blob/main/docs/prior-art.md">docs/prior-art.md</a>.
+  Ideas taken, with thanks:</p>
+  <dl>
+    <dt><a href="https://github.com/JoseConseco/GoB">GoB</a> <small>GPL-3.0-or-later</small></dt>
+    <dd>Blender and ZBrush. A timer polling a file's modification time, and ignoring your own writes.</dd>
+    <dt><a href="https://github.com/samytichadou/Auto_Reload_Blender_addon">Auto Reload</a> <small>GPL-3.0-or-later</small></dt>
+    <dd>Reloading textures from a timer, UDIM tiles; its issue #13 (GIMP exports reloaded half written) led to the settle check.</dd>
+    <dt><a href="https://github.com/JannisX11/blockbench">Blockbench</a> <small>GPL-3.0-or-later</small></dt>
+    <dd>The edit-externally loop with a file watcher and echo suppression.</dd>
+    <dt><a href="https://github.com/heisenshark/blender-krita-link-plugin">Blender Krita Link</a>, <a href="https://github.com/Yuntokon/BlenderLayer">Blender Layer</a> and <a href="https://github.com/JovasMotionDesigner/Blender-Leyer-V2">its V2</a> <small>GPL-3.0</small></dt>
+    <dd>Live links between Blender and Krita: UV layouts sent across, and what their users ran into.</dd>
+    <dt><a href="https://github.com/Half-Baked-Park/spritedash">Spritedash</a>, after <a href="https://github.com/AlienPolygon/pribambase">Pribambase</a> <small>GPL-3.0-or-later</small></dt>
+    <dd>Blender and Aseprite, live, with the UV map shown in the 2D editor.</dd>
+    <dt><a href="https://github.com/heinn-dev/blender_psd">blender_psd</a> <small>no licence file, so ideas only</small></dt>
+    <dd>Not overwriting unsaved paint when the file changes.</dd>
+  </dl>
+  <p class="small">Another GIMP 3 link appeared after this one was designed:
+  <a href="https://github.com/ALS-Sanbox/BlendGimp">BlendGimp</a>, which lets you
+  paint in Blender's viewport while GIMP holds the pixels and layers. It works
+  the other way round from GIMP Link; it has not been tried here.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><b>GIMP Link for Blender</b> is free software under the
+  <a href="https://github.com/sandbranch/gimp-blender-link/blob/main/COPYING">GNU GPL, version 3 or later</a>.</p>
+  <p><a href="https://github.com/sandbranch/gimp-blender-link">Source on GitHub</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch/gimp-blender-link/issues">Issues</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch">More sandbranch plug-ins</a></p>
+  <p class="family">Goes well with <a href="https://sandbranch.github.io/gimp-uv-tools/">UV Tools</a>
+  (island paths, islands channel and seam bleed for GIMP Link's images) and
+  <a href="https://sandbranch.github.io/gimp-tileset-export/">Tileset Export</a>.</p>
+</footer>
+
+</body>
+</html>

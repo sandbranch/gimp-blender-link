@@ -1,0 +1,218 @@
+/* GIMP Link for Blender: a node editor at night. Nodes with coloured
+   header strips, sockets as bullets, noodles between Blender and GIMP. */
+
+:root {
+  --bg: #1c1c1c;
+  --grid: #2a2a2a;
+  --node: #2e2e2e;
+  --node-edge: #111;
+  --text: #e4e4e4;
+  --dim: #a9a9a9;
+  --link: #8fc4ff;
+  --s-col: #c7c729;   /* colour socket */
+  --s-vec: #7b7be0;   /* vector socket */
+  --s-flt: #a1a1a1;   /* float socket */
+  --h-in: #7c2f3f;
+  --h-tex: #8a4d1c;
+  --h-conv: #2a5778;
+  --h-shader: #2f6338;
+  --h-layout: #4a4a4a;
+  --h-out: #5a2424;
+  --mono: "DejaVu Sans Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  --sans: "DejaVu Sans", "Verdana", "Geneva", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  font: 15px/1.6 var(--sans);
+}
+
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { color: #fff; }
+code, pre { font-family: var(--mono); font-size: 0.88em; }
+code { background: #1a1a1a; padding: 0 0.3em; border: 1px solid #3a3a3a; }
+b { color: #fff; }
+
+/* family strip, the same in all three pages */
+.kin {
+  display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; align-items: baseline;
+  padding: 0.5rem 1.25rem;
+  font: 12px/1.5 var(--mono);
+  background: #141414; border-bottom: 1px solid #000;
+}
+.kin-label { color: var(--dim); }
+.kin a { color: var(--text); text-decoration: none; }
+.kin a:hover { text-decoration: underline; }
+.kin a[aria-current] { color: var(--s-col); }
+.kin a[aria-current]::before { content: "\25CF\00a0"; }
+
+.masthead, main, .foot { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+
+.masthead { padding-top: 3.2rem; padding-bottom: 1rem; }
+.crumb { font: 12px var(--mono); color: var(--dim); letter-spacing: 0.04em; margin: 0 0 0.8rem; }
+h1 {
+  font: 700 clamp(2.6rem, 7vw, 4.6rem)/0.98 var(--mono);
+  letter-spacing: -0.03em; margin: 0 0 1.2rem; color: #fff;
+}
+h1 span { color: var(--s-col); }
+.lede { font-size: 1.1rem; max-width: 40rem; margin: 0; color: #d8d8d8; }
+
+/* sockets */
+.sock {
+  display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+  border: 1.5px solid #000; vertical-align: -1px; flex: none;
+}
+.s-col { background: var(--s-col); }
+.s-vec { background: var(--s-vec); }
+.s-flt { background: var(--s-flt); }
+.crumb .sock { width: 8px; height: 8px; margin: 0 0.4rem; vertical-align: 0; }
+
+/* nodes */
+.node {
+  background: var(--node);
+  border: 1px solid var(--node-edge);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.nh {
+  margin: 0; padding: 0.3rem 0.8rem;
+  font: 700 13px/1.6 var(--mono); letter-spacing: 0.02em; color: #fff;
+  background: var(--h-layout);
+  border-bottom: 1px solid #000;
+}
+.n-blender .nh, .n-in .nh { background: var(--h-in); }
+.n-gimp .nh, .n-tex .nh { background: var(--h-tex); }
+.n-conv .nh { background: var(--h-conv); }
+.n-shader .nh { background: var(--h-shader); }
+.n-out .nh { background: var(--h-out); }
+.nb { padding: 0.9rem 1.1rem 1.1rem; }
+.nb > :first-child { margin-top: 0; }
+.nb > :last-child { margin-bottom: 0; }
+
+/* the loop: both nodes share one row geometry (30px header, 8px
+   padding, 30px rows), so the noodles meet the sockets exactly */
+.loop {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  align-items: start; margin: 2.2rem 0 4.2rem;
+}
+.loop .node { overflow: visible; }
+.loop .nh { height: 30px; padding-top: 0; padding-bottom: 0; line-height: 29px; border-radius: 4px 4px 0 0; }
+.sockets { list-style: none; margin: 0; padding: 8px 0; font: 13px var(--mono); }
+.sockets li { display: flex; align-items: center; gap: 0.55rem; height: 30px; padding: 0 12px; }
+.sockets li .sock { margin-left: -17.5px; }
+.sockets li.out { justify-content: flex-end; text-align: right; }
+.sockets li.out .sock { order: 2; margin-left: 0; margin-right: -17.5px; }
+.sock.none { visibility: hidden; }
+.n-blender .sockets li.in { color: var(--dim); }
+.noodles { display: block; width: 160px; height: 170px; overflow: visible; }
+.noodles path { fill: none; stroke-width: 3; }
+.w-col { stroke: var(--s-col); }
+.w-vec { stroke: var(--s-vec); }
+/* the way back: from GIMP's Send to Blender, under both nodes, up into
+   Blender's last row (row 4 centre: 30 + 1 + 8 + 90 + 15 = 144px) */
+.return {
+  position: absolute; top: 144px; height: 3.4rem; left: -1.5px; right: -1.5px;
+  border: 3px dashed var(--s-col); border-top: 0;
+  border-radius: 0 0 14px 14px;
+  z-index: -1;
+}
+.loop .node { position: relative; z-index: 1; }
+
+/* figures */
+.shot { margin: 0 0 1.6rem; }
+.shot img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid #000; background: #3a3a3a;
+}
+.shot figcaption { font: 12.5px/1.5 var(--mono); color: var(--dim); padding: 0.5rem 0 0; }
+.shot figcaption b { color: var(--text); }
+
+.aside {
+  margin: 0 0 2.4rem; padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px solid var(--s-vec); color: #d0d0d0; max-width: 46rem;
+}
+
+.wide { margin: 0 0 1.4rem; }
+.wide + .wide { margin-top: 0; }
+/* a short noodle from one node to the next */
+.wide { position: relative; overflow: visible; }
+.wide::before {
+  content: ""; position: absolute; left: 2.2rem; top: -1.45rem; height: 1.4rem;
+  border-left: 3px solid var(--s-flt);
+}
+#what::before { display: none; }
+.wide > .nh { border-radius: 4px 4px 0 0; }
+
+h3 { font: 700 13px/1.4 var(--mono); color: var(--s-col); margin: 1.3rem 0 0.4rem; letter-spacing: 0.03em; }
+
+.plugs, .plain { margin: 0; padding: 0; list-style: none; }
+.plugs li { display: flex; gap: 0.7rem; padding: 0.35rem 0; }
+.plugs li .sock { margin-top: 0.45em; }
+.status span:last-child { flex: 1; }
+.plain li { padding: 0.2rem 0 0.2rem 1.1rem; position: relative; }
+.plain li::before {
+  content: ""; position: absolute; left: 0; top: 0.75em; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--s-flt);
+}
+.paths li { font-size: 0.95em; }
+
+.status { display: flex; gap: 0.6rem; align-items: baseline; background: #232323; border: 1px solid #444; padding: 0.6rem 0.8rem; }
+
+pre {
+  background: #161616; border: 1px solid #000; padding: 0.8rem 1rem;
+  overflow-x: auto; line-height: 1.5; margin: 0.4rem 0 0.6rem;
+}
+pre code { background: none; border: 0; padding: 0; }
+
+.small { font-size: 0.88rem; color: var(--dim); }
+
+.scroll { overflow-x: auto; margin: 0.8rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 30rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid #444; }
+thead th { font: 700 12px var(--mono); color: var(--dim); border-bottom: 1px solid #666; }
+tbody th { font-weight: 700; color: #fff; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.steps { margin: 0; padding-left: 1.4rem; }
+.steps li { padding: 0.2rem 0 0.5rem; }
+.steps li::marker { font-family: var(--mono); color: var(--s-col); font-weight: 700; }
+.small-shot { margin: 0; }
+
+.lineage { margin: 2.6rem 0 2rem; max-width: 46rem; }
+.lineage h2 { font: 700 1.6rem/1.2 var(--mono); color: #fff; margin: 0 0 0.6rem; }
+.lineage dl { margin: 1rem 0; }
+.lineage dt { font-family: var(--mono); font-size: 0.95rem; margin-top: 0.8rem; }
+.lineage dt small { color: var(--dim); font-size: 0.8rem; margin-left: 0.4rem; }
+.lineage dd { margin: 0.15rem 0 0 0; padding-left: 1rem; border-left: 2px solid #444; color: #d0d0d0; }
+
+.foot {
+  border-top: 1px solid #444; padding-top: 1.2rem; padding-bottom: 2.4rem;
+  font-size: 0.9rem; color: var(--dim);
+}
+.foot p { margin: 0.3rem 0; }
+.sep { color: #555; margin: 0 0.3rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .loop { grid-template-columns: 1fr; gap: 0; }
+  .noodles, .return { display: none; }
+  .loop { margin-bottom: 1.6rem; }
+  .loop .n-gimp { margin-top: 1.4rem; }
+  .loop .n-gimp::before {
+    content: ""; position: absolute; left: 50%; top: -1.45rem; height: 1.4rem;
+    border-left: 3px solid var(--s-col);
+  }
+  .split { grid-template-columns: 1fr; }
+}
