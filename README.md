@@ -55,10 +55,28 @@ any Flatpak overrides.
 
 ![File > Blender Link in GIMP](docs/images/gimp-blender-link-menu.png)
 
+## Download
+
+[Release 0.1.0](https://github.com/sandbranch/gimp-blender-link/releases/tag/v0.1.0) has three files:
+[`gimp-blender-link-0.1.0-gimp.zip`](https://github.com/sandbranch/gimp-blender-link/releases/download/v0.1.0/gimp-blender-link-0.1.0-gimp.zip)
+for GIMP,
+[`gimp_link-0.1.0.zip`](https://github.com/sandbranch/gimp-blender-link/releases/download/v0.1.0/gimp_link-0.1.0.zip),
+the extension for Blender 4.2 and later, and
+[`gimp_link-0.1.0-legacy-addon.zip`](https://github.com/sandbranch/gimp-blender-link/releases/download/v0.1.0/gimp_link-0.1.0-legacy-addon.zip),
+the legacy add-on. Unpack the GIMP zip into GIMP's plug-in folder, then
+restart GIMP:
+
+    mkdir -p ~/.config/GIMP/3.2/plug-ins
+    unzip gimp-blender-link-0.1.0-gimp.zip -d ~/.config/GIMP/3.2/plug-ins
+
+Python only, nothing to build; GIMP 3.2 with its Python support. Checked
+with GIMP 3.2.8 on Ubuntu 26.04.1 LTS. Install the Blender zip as under
+[Blender](#blender) below. Or build the files yourself, as below.
+
 ## Install
 
 Build the files with `tools/build.sh` (they land in `dist/`), or take
-them from a release.
+them from the release (see Download above).
 
 ### Blender
 
