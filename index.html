@@ -135,9 +135,21 @@ without any link holding it.</p>
 <section class="node wide n-in" id="get">
   <h2 class="nh">Get it</h2>
   <div class="nb">
-    <p class="status"><span class="sock s-flt"></span><span><b>Release status:</b> the first release, 0.1.0,
-    is prepared but not published yet. Until it is, build the files from the
-    repository as below.</span></p>
+    <h3>Download</h3>
+    <p>Release 0.1.0 (<a href="https://github.com/sandbranch/gimp-blender-link/releases/tag/v0.1.0">release notes</a>,
+    <a href="https://github.com/sandbranch/gimp-blender-link/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>) has three files:</p>
+    <ul class="plain">
+      <li><a href="https://github.com/sandbranch/gimp-blender-link/releases/download/v0.1.0/gimp-blender-link-0.1.0-gimp.zip"><code>gimp-blender-link-0.1.0-gimp.zip</code></a>, the GIMP plug-in</li>
+      <li><a href="https://github.com/sandbranch/gimp-blender-link/releases/download/v0.1.0/gimp_link-0.1.0.zip"><code>gimp_link-0.1.0.zip</code></a>, the Blender extension (4.2 and later)</li>
+      <li><a href="https://github.com/sandbranch/gimp-blender-link/releases/download/v0.1.0/gimp_link-0.1.0-legacy-addon.zip"><code>gimp_link-0.1.0-legacy-addon.zip</code></a>, the legacy Blender add-on</li>
+    </ul>
+    <p>Unpack the GIMP zip into GIMP's plug-in folder, then restart GIMP:</p>
+<pre><code>mkdir -p ~/.config/GIMP/3.2/plug-ins
+unzip gimp-blender-link-0.1.0-gimp.zip -d ~/.config/GIMP/3.2/plug-ins</code></pre>
+    <p>Install the Blender zip as under <a href="#blender-install">Blender</a> below.</p>
+    <p class="status"><span class="sock s-flt"></span><span>Python only, nothing to build;
+    GIMP 3.2 with its Python support. Checked with GIMP 3.2.8 on Ubuntu 26.04.1 LTS.
+    <code>INSTALL.txt</code> in the folder has the Windows and macOS folders.</span></p>
 
     <h3>Requirements</h3>
     <ul class="plain">
@@ -149,7 +161,7 @@ without any link holding it.</p>
       <li>Tested on Linux. Windows and macOS paths are handled but were never run.</li>
     </ul>
 
-    <h3>Build</h3>
+    <h3>Or build the files yourself</h3>
 <pre><code>git clone https://github.com/sandbranch/gimp-blender-link
 cd gimp-blender-link
 tools/build.sh        # the files land in dist/</code></pre>
@@ -157,7 +169,7 @@ tools/build.sh        # the files land in dist/</code></pre>
     so <code>tools/build.sh</code> needs a Blender: <code>BLENDER</code> if set, else the
     Flatpak, else <code>blender</code> on the PATH.</p>
 
-    <h3>Blender</h3>
+    <h3 id="blender-install">Blender</h3>
     <ul class="plain">
       <li><b>Extension</b> (4.2 and later): Edit &gt; Preferences &gt; Get Extensions,
         the menu at the top right, <b>Install from Disk...</b>, choose
