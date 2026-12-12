@@ -8,7 +8,7 @@
   --node-edge: #111;
   --text: #e4e4e4;
   --dim: #a9a9a9;
-  --link: #8fc4ff;
+  --link: #7fafd2;   /* the converter node's blue, lightened in its own hue */
   --s-col: #c7c729;   /* colour socket */
   --s-vec: #7b7be0;   /* vector socket */
   --s-flt: #a1a1a1;   /* float socket */
@@ -48,7 +48,7 @@ b { color: #fff; }
 .kin {
   display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; align-items: baseline;
   padding: 0.5rem 1.25rem;
-  font: 12px/1.5 var(--mono);
+  font: 12px/1.5 var(--sans);
   background: #141414; border-bottom: 1px solid #000;
 }
 .kin-label { color: var(--dim); }
@@ -60,12 +60,11 @@ b { color: #fff; }
 .masthead, main, .foot { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
 
 .masthead { padding-top: 3.2rem; padding-bottom: 1rem; }
-.crumb { font: 12px var(--mono); color: var(--dim); letter-spacing: 0.04em; margin: 0 0 0.8rem; }
+.crumb { font: 12px var(--sans); color: var(--dim); margin: 0 0 0.8rem; }
 h1 {
-  font: 700 clamp(2.6rem, 7vw, 4.6rem)/0.98 var(--mono);
-  letter-spacing: -0.03em; margin: 0 0 1.2rem; color: #fff;
+  font: 700 clamp(2.6rem, 7vw, 4.6rem)/0.98 var(--sans);
+  letter-spacing: -0.02em; margin: 0 0 1.2rem; color: #fff;
 }
-h1 span { color: var(--s-col); }
 .lede { font-size: 1.1rem; max-width: 40rem; margin: 0; color: #d8d8d8; }
 
 /* sockets */
@@ -87,7 +86,7 @@ h1 span { color: var(--s-col); }
 }
 .nh {
   margin: 0; padding: 0.3rem 0.8rem;
-  font: 700 13px/1.6 var(--mono); letter-spacing: 0.02em; color: #fff;
+  font: 700 13px/1.6 var(--sans); color: #fff;
   background: var(--h-layout);
   border-bottom: 1px solid #000;
 }
@@ -109,7 +108,7 @@ h1 span { color: var(--s-col); }
 }
 .loop .node { overflow: visible; }
 .loop .nh { height: 30px; padding-top: 0; padding-bottom: 0; line-height: 29px; border-radius: 4px 4px 0 0; }
-.sockets { list-style: none; margin: 0; padding: 8px 0; font: 13px var(--mono); }
+.sockets { list-style: none; margin: 0; padding: 8px 0; font: 13px var(--sans); }
 .sockets li { display: flex; align-items: center; gap: 0.55rem; height: 30px; padding: 0 12px; }
 .sockets li .sock { margin-left: -17.5px; }
 .sockets li.out { justify-content: flex-end; text-align: right; }
@@ -136,7 +135,7 @@ h1 span { color: var(--s-col); }
   display: block; width: 100%; height: auto;
   border: 1px solid #000; background: #3a3a3a;
 }
-.shot figcaption { font: 12.5px/1.5 var(--mono); color: var(--dim); padding: 0.5rem 0 0; }
+.shot figcaption { font: 12.5px/1.5 var(--sans); color: var(--dim); padding: 0.5rem 0 0; }
 .shot figcaption b { color: var(--text); }
 
 .aside {
@@ -155,7 +154,7 @@ h1 span { color: var(--s-col); }
 #what::before { display: none; }
 .wide > .nh { border-radius: 4px 4px 0 0; }
 
-h3 { font: 700 13px/1.4 var(--mono); color: var(--s-col); margin: 1.3rem 0 0.4rem; letter-spacing: 0.03em; }
+h3 { font: 700 13px/1.4 var(--sans); color: var(--s-col); margin: 1.3rem 0 0.4rem; }
 
 .plugs, .plain { margin: 0; padding: 0; list-style: none; }
 .plugs li { display: flex; gap: 0.7rem; padding: 0.35rem 0; }
@@ -181,19 +180,19 @@ pre code { background: none; border: 0; padding: 0; }
 .scroll { overflow-x: auto; margin: 0.8rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 30rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid #444; }
-thead th { font: 700 12px var(--mono); color: var(--dim); border-bottom: 1px solid #666; }
+thead th { font: 700 12px var(--sans); color: var(--dim); border-bottom: 1px solid #666; }
 tbody th { font-weight: 700; color: #fff; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
 .steps { margin: 0; padding-left: 1.4rem; }
 .steps li { padding: 0.2rem 0 0.5rem; }
-.steps li::marker { font-family: var(--mono); color: var(--s-col); font-weight: 700; }
+.steps li::marker { font-family: var(--sans); color: var(--s-col); font-weight: 700; }
 .small-shot { margin: 0; }
 
 .lineage { margin: 2.6rem 0 2rem; max-width: 46rem; }
-.lineage h2 { font: 700 1.6rem/1.2 var(--mono); color: #fff; margin: 0 0 0.6rem; }
+.lineage h2 { font: 700 1.6rem/1.2 var(--sans); color: #fff; margin: 0 0 0.6rem; }
 .lineage dl { margin: 1rem 0; }
-.lineage dt { font-family: var(--mono); font-size: 0.95rem; margin-top: 0.8rem; }
+.lineage dt { font-family: var(--sans); font-size: 0.95rem; margin-top: 0.8rem; }
 .lineage dt small { color: var(--dim); font-size: 0.8rem; margin-left: 0.4rem; }
 .lineage dd { margin: 0.15rem 0 0 0; padding-left: 1rem; border-left: 2px solid #444; color: #d0d0d0; }
 
